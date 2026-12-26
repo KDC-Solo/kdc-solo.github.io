@@ -7,6 +7,8 @@
 // needing to know anything about this domain.
 const APP_PROJECTS = {
   'dune-war-for-arrakis': 'dune-war-for-arrakis.pages.dev',
+  // Branch deployment of the same project (its beta.yml workflow), not the live site.
+  'dune-war-for-arrakis-beta': 'beta.dune-war-for-arrakis.pages.dev',
   'on-mars': 'on-mars.pages.dev',
   'brass-birmingham': 'brass-birmingham.pages.dev',
   'kanban-ev': 'kanban-ev.pages.dev',
