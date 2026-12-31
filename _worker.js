@@ -20,11 +20,9 @@ const APP_PROJECTS = {
   // project, which got the clean "lagalag.pages.dev" subdomain.
   lagalag: 'lagalag.pages.dev',
   // The old slug stays, pointing at the *same* new project, so existing
-  // links and bookmarks keep working and keep serving the current build.
-  // Safe for player data: IndexedDB is scoped to the origin, and both
-  // paths share solo.kdc.sh — so a campaign saved under /wayfarer/ is
-  // the same campaign under /lagalag/. Only the bare *.pages.dev hosts
-  // are separate origins with separate data.
+  // links, bookmarks and installed copies get the current build.
+  // Saves do NOT carry over: the old build kept them in a database named
+  // "wayfarer", the new one uses "lagalag". The old data is not deleted.
   wayfarer: 'lagalag.pages.dev',
 };
 

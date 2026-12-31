@@ -1,0 +1,40 @@
+name: Deploy to Cloudflare Pages
+
+# Publishes the front page and the router. Without the two Cloudflare secrets it only warns.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Gather the site's files
+        run: mkdir site && cp _worker.js *.html *.svg *.png robots.txt sitemap.xml site/ && ls site
+      - name: Are the Cloudflare keys set?
+        id: key
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "set=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Not published: add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets to this repo."
+          fi
+      - name: Publish
+        if: steps.key.outputs.set == 'yes'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=kdc-solo --branch=main
