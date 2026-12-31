@@ -9,6 +9,8 @@ const APP_PROJECTS = {
   'dune-war-for-arrakis': 'dune-war-for-arrakis.pages.dev',
   // Branch deployment of the same project (its beta.yml workflow), not the live site.
   'dune-war-for-arrakis-beta': 'beta.dune-war-for-arrakis.pages.dev',
+  // "war-of-the-ring.pages.dev" is somebody else's site: ours has the suffix.
+  'war-of-the-ring': 'war-of-the-ring-1r0.pages.dev',
   'on-mars': 'on-mars.pages.dev',
   'brass-birmingham': 'brass-birmingham.pages.dev',
   'kanban-ev': 'kanban-ev.pages.dev',
